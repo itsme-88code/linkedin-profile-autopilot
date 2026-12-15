@@ -1,6 +1,6 @@
 ---
 name: linkedin-profile-autopilot
-description: LinkedIn profile optimizer and personal branding agent - audit and score a profile against target job postings, rewrite headline, About, experience and skills with keyword gap analysis, edit the live profile in the browser with backup and approval gates, boost recruiter search and AI search visibility, and run a 30/60/90-day content and networking plan. Use when the user asks to audit, fix, rewrite, optimize or update a LinkedIn profile, get found by recruiters, prepare LinkedIn for a job search, or plan LinkedIn posts and networking.
+description: LinkedIn profile builder, optimizer and personal branding agent - build a full profile from resumes, certificates, documents, email, local files and past AI chat history with fact synthesis, audit and score a profile against target job postings, rewrite headline, About, experience and skills with keyword gap analysis, edit the live profile in the browser with backup and approval gates, boost recruiter search and AI search visibility, and run a 30/60/90-day content and networking plan. Use when the user asks to create, build, audit, fix, rewrite, optimize or update a LinkedIn profile, get found by recruiters, prepare LinkedIn for a job search, or plan LinkedIn posts and networking.
 ---
 
 # LinkedIn Profile Autopilot
@@ -30,6 +30,15 @@ Create `my-data/linkedin/` (git-ignored). Ask only what is missing:
 - If `my-data/profile.json` exists, read it and use it as the source of truth for jobs, dates, credentials and skills. Tell the user about every mismatch between it and LinkedIn.
 
 Use `templates/intake.md`. Save answers to `my-data/linkedin/intake.md`.
+
+## 1b. Build mode (new or thin profile, many sources)
+
+1. **Data access plan** — list what a full profile needs, where it is, which tool reads it; ask once for minimal read-only access (`references/data-access.md`).
+2. **Collect** files of any kind into `my-data/linkedin/sources/`; run `scripts/extract_text.py`.
+3. **Past AI history** — with a "yes", search built-in past-chat/memory tools and any chat exports with `scripts/history_search.py` (user's own words only by default).
+4. **Synthesize** a fact base with sources, confidence and conflicts (`templates/fact-base.md`); the user confirms facts.
+5. **Analyze** — career story, proof bank, skills map, 2 to 3 positioning options; the user picks one (`references/profile-builder.md`).
+6. Continue with the workflow below from step 2 (keywords) and write every section.
 
 ## 2. Workflow
 

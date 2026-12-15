@@ -1,4 +1,4 @@
-# LinkedIn Profile Autopilot — AI Agent Skill for LinkedIn Profile Optimization, Audit & Personal Branding
+# LinkedIn Profile Autopilot — AI Agent Skill to Build and Optimize a LinkedIn Profile, Audit & Personal Branding
 
 **Audit, score and rewrite your LinkedIn profile against real job postings, update it live in your browser with backup and approval gates, get found by recruiters and AI search, and run a 30/60/90-day content and networking plan.**
 
@@ -14,6 +14,7 @@ Most LinkedIn prompts give generic tips. This skill does the work, safely:
 
 | Feature | What it does |
 |---|---|
+| **Build a full profile from any data** | Asks once for minimal read-only access, then collects resumes, certificates, transcripts, offer letters, email, cloud and local files, old LinkedIn exports and **past AI chat history** (Claude, ChatGPT, Gemini). Synthesizes a sourced fact base with confidence levels and conflicts, then writes every section. |
 | **Audit + score** | Scores your profile 0–10 for each target role, with a facts table and the top 5 fixes. |
 | **Keyword gap analysis** | Compares your profile with 5–10 real target postings (`scripts/keyword_gap.py`) and shows which words to add and where. |
 | **Rewrite** | Headline (3 options), About, experience bullets, skills (add / delete / pin), Featured and banner text — checked against LinkedIn's character limits (`scripts/char_check.py`). |
@@ -42,6 +43,8 @@ For live edits, use a browser tool such as Claude in Chrome, signed in to your o
 
 > "Audit my LinkedIn for Financial Analyst roles in Toronto. Here are 6 postings. Then give me the edit pack."
 
+> "Build my LinkedIn from scratch. Use my resumes, certificates and my past AI chats."
+
 > "Apply the approved edit pack to my live LinkedIn profile and verify it."
 
 > "Make my 30-day LinkedIn networking plan and draft this week's posts and invitations."
@@ -64,6 +67,8 @@ For live edits, use a browser tool such as Claude in Chrome, signed in to your o
 linkedin-profile-autopilot/
 ├── SKILL.md                      # the workflow (short; details in references)
 ├── references/
+│   ├── data-access.md            # what a full profile needs, where it is, permission flow
+│   ├── profile-builder.md        # mixed sources → fact base → analysis → profile
 │   ├── ranking-factors.md        # what LinkedIn and recruiters rank, with evidence levels
 │   ├── section-limits.md         # character limits and display cut-offs
 │   ├── audit-template.md
@@ -72,6 +77,8 @@ linkedin-profile-autopilot/
 │   ├── visibility-ai-search.md   # Open to Work, public profile, AI search
 │   └── content-networking.md     # 30/60/90 plan, caps, templates
 ├── scripts/
+│   ├── extract_text.py           # PDF, DOCX, HTML, JSON, ZIP export → text
+│   ├── history_search.py         # career facts from ChatGPT/Claude/Gemini exports
 │   ├── keyword_gap.py            # postings vs profile keyword table
 │   └── char_check.py             # field limit checker
 └── templates/                    # intake, example draft, logs, calendar, metrics
